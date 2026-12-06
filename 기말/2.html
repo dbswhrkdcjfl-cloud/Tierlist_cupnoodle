@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 기본 설정 */
+        * {
+           margin: 0;
+           padding: 0;
+           box-sizing: border-box;
+        }
+        ul {
+         list-style:none;
+        }
+    /* 헤더 */
+        header {
+           display: flex;
+           align-items: center;
+           justify-content: space-between;
+           position: sticky;
+           top: 0;
+           width:100%;
+           height:100px;
+           padding:0 24px;
+           background: #212121;
+           z-index: 10;
+           border-bottom: 1px solid #434343;
+        }
+        /* 로고 링크 */
+            h1 a {
+            text-decoration: none;
+            color: #ffffff;
+            }
+        /* 네비 토클 버튼 숨기기 */
+            #navToggle {
+             display: none;
+            }
+        /* 토글 X 햄버거 메뉴 버튼 */
+            .hamburger {
+            font-size:40px;
+            color: #fff;
+            cursor:pointer
+            }
+        /* 메뉴 네비게이션 */
+            .side-nav {
+            position:fixed;
+            top:0px;
+            left:100%;
+            width:25%;
+            height:100vh;
+            padding:50px;
+            border-left: 1px solid #434343;
+            background:#212121;
+            transition:all .25s ease-in-out;
+        }
+        .side-nav ul {
+            position:fixed;
+            top:100px;
+        }
+        .side-nav li {
+            line-height:80px;
+            font-size: x-large;
+        }
+        .side-nav a {
+            text-decoration: none;
+            color: #ffffff;
+        }
+        .btn-close {
+            position:absolute;
+            font-size:40px;
+            top:30px;
+            right:30px;
+            cursor:pointer;
+            color: #fff;
+        }
+        #navToggle:checked ~ .side-nav {
+            transform:translateX(-100%);
+        }
+    /* 메인 */
+        .content {
+           width:100%;
+           height:200vh;
+           padding:0px 50px;
+           background:#212121;
+        }
+        .content h1{
+            padding-top: 30px;
+            padding-bottom: 30px;
+            color: #fff;
+        }
+        .rlist{
+            color: #fff;
+            background-color: #323232;
+           list-style: none;
+           display:grid;
+           grid-gap:10px;
+           grid-template-columns:repeat(10, 1fr);
+           grid-template-rows:repeat(1, 150px);
+            ;
+           margin-bottom: 20px;
+        }
+        .grid{
+            color: #fff;
+            background-color: #323232;
+           list-style: none;
+           display:grid;
+           grid-gap:10px;
+           grid-template-columns:repeat(9, 1fr);
+           grid-template-rows:repeat(3, 300px);
+           grid-template-areas:
+               'b b a a a a a c c'
+               'd d a a a a a e e'
+               'f f a a a a a g g'
+            ;
+        }
+        .grid li:nth-child(1) {
+            grid-area: a;
+            background-size:cover;
+        }
+        .grid li:nth-child(2) {
+            grid-area: b;
+            background-size:cover;
+        }
+        .grid li:nth-child(3) {
+            grid-area: c;
+            background-size:cover;
+        }
+        .grid li:nth-child(4) {
+            grid-area: d;
+            background-size:cover;
+        }
+        .grid li:nth-child(5) {
+            grid-area: e;
+            background-size:cover;
+        }
+        .grid li:nth-child(6) {
+            grid-area: f;
+            background-size:cover;
+        }
+        .grid li:nth-child(7) {
+            grid-area: g;
+            background-size:cover;
+        }
+    </style>
+</head>
+<body>
+    <div id="wrap">
+        <header>
+            <input type="checkbox" id="navToggle">
+            <h1><a href="1.html">컵라면</a></h1>
+            <label for="navToggle" class="hamburger" aria-label="메뉴 열기">≡</label>
+            <nav class="side-nav">
+                <ul>
+                    <li><a href="1.html">메인페이지</a></li>
+                    <li><a href="2.html">컵라면정보</a></li>
+                    <li><a href="3.html">주관적평가</a></li>
+                </ul>
+                <label for="navToggle" class="btn-close">≡</label>
+            </nav>
+        </header>
+        <main class="content">
+           <h1>컵라면별 정보</h1>
+           <ul class="rlist">
+               <li>1</li>
+               <li>2</li>
+               <li>3</li>
+               <li>4</li>
+               <li>5</li>
+               <li>6</li>
+               <li>7</li>
+               <li>8</li>
+               <li>9</li>
+               <li>10</li>
+            </ul>
+            <ul class="grid">
+               <li>컵라면 전체 사진</li>
+               <li>제조사, 출시일</li>
+               <li>가격, 칼로리, 스코빌</li>
+               <li>주성분</li>
+               <li>조리법</li>
+               <li>특징</li>
+               <li>종합 육각형 그래프</li>
+            </ul>
+            
+        </main>
+    </div>
+</body>
+</html>
