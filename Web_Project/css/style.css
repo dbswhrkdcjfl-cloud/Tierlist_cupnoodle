@@ -1,0 +1,263 @@
+/* 공통 초기화 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: #212121; color: #f5f5f5; font-family: "Malgun Gothic", "맑은 고딕", sans-serif; line-height: 1.6; }
+ul { list-style: none; }
+a { color: inherit; }
+
+/* 헤더 및 메뉴 */
+header {
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; width: 100%; height: 82px; padding: 0 5%;
+    background: #212121; z-index: 10; border-bottom: 1px solid #434343;
+}
+header h1 { font-size: 1.7rem; }
+header h1 a { color: #fff; text-decoration: none; }
+#navToggle { display: none; }
+.hamburger { font-size: 38px; color: #fff; cursor: pointer; line-height: 1; }
+.side-nav {
+    position: fixed; top: 0; left: 100%; width: min(360px, 85vw); height: 100vh;
+    padding: 100px 35px 35px; border-left: 1px solid #434343;
+    background: #212121; transition: transform .25s ease-in-out;
+}
+.side-nav ul { position: static; }
+.side-nav li { line-height: 3.5; font-size: 1.2rem; }
+.side-nav a { color: #fff; text-decoration: none; }
+.side-nav a:hover { color: #ffca58; }
+.btn-close { position: absolute; top: 25px; right: 30px; font-size: 38px; cursor: pointer; color: #fff; }
+#navToggle:checked ~ .side-nav { transform: translateX(-100%); }
+
+/* 본문 공통 */
+.content { width: min(1400px, 100%); min-height: calc(100vh - 82px); margin: 0 auto; padding: 30px 5% 80px; }
+.page-title { margin: 8px 0 24px; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+.lead { margin: -10px 0 28px; color: #c9c9c9; }
+.section-title { margin: 38px 0 16px; font-size: 1.5rem; }
+.panel { background: #323232; border: 1px solid #484848; border-radius: 12px; padding: 22px; min-width: 0; }
+.panel h2, .panel h3 { margin-bottom: 10px; }
+.panel p { color: #dedede; }
+.tag { display: inline-block; margin: 3px 5px 3px 0; padding: 3px 9px; border-radius: 20px; background: #494949; color: #f7d58a; font-size: .85rem; }
+.muted { color: #bdbdbd; font-size: .9rem; }
+
+/* 이미지 임시 영역: 실제 이미지를 넣기 전까지 빈 상태로 유지 */
+.image-placeholder {
+    display: flex; align-items: center; justify-content: center; min-height: 150px;
+    background: #292929; border: 1px dashed #777; border-radius: 8px; color: #888;
+    text-align: center; padding: 12px;
+}
+.image-placeholder.large { min-height: 280px; }
+
+/* 메인 페이지 6개 영역 */
+.home-grid {
+    display: grid; gap: 12px;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(145px, auto));
+    grid-template-areas:
+      'a a a a a b b b'
+      'a a a a a b b b'
+      'c c c c c c c c'
+      'd d d d d d d d'
+      'e e e e f f f f';
+}
+.home-grid > section:nth-child(1) { grid-area: a; }
+.home-grid > section:nth-child(2) { grid-area: b; }
+.home-grid > section:nth-child(3) { grid-area: c; }
+.home-grid > section:nth-child(4) { grid-area: d; }
+.home-grid > section:nth-child(5) { grid-area: e; }
+.home-grid > section:nth-child(6) { grid-area: f; }
+.rank-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; }
+.rank-list li { padding: 7px 0; border-bottom: 1px solid #4a4a4a; }
+.rank-list strong { color: #ffd36b; margin-right: 8px; }
+
+/* 정보 페이지 상단 제품 목차 */
+.rlist { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 18px 0 24px; }
+.rlist li { background: #323232; border: 1px solid #484848; border-radius: 8px; padding: 10px; text-align: center; }
+.rlist a { text-decoration: none; }
+.rlist li:hover { border-color: #e7bd66; }
+
+/* 대표 제품 정보 7영역 */
+.info-grid {
+    display: grid; gap: 12px;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-areas:
+      'a a a a a b b b'
+      'a a a a a c c c'
+      'd d d e e e f f'
+      'g g g g g g g g';
+}
+.info-grid > section:nth-child(1) { grid-area: a; }
+.info-grid > section:nth-child(2) { grid-area: b; }
+.info-grid > section:nth-child(3) { grid-area: c; }
+.info-grid > section:nth-child(4) { grid-area: d; }
+.info-grid > section:nth-child(5) { grid-area: e; }
+.info-grid > section:nth-child(6) { grid-area: f; }
+.info-grid > section:nth-child(7) { grid-area: g; }
+
+/* 10개 제품 카드 */
+.product-catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.product-card { background: #323232; border: 1px solid #484848; border-radius: 12px; padding: 18px; }
+.product-card h3 { margin: 8px 0; }
+.product-card p { color: #ddd; margin: 5px 0; }
+.product-card .image-placeholder { min-height: 115px; }
+
+/* 제작자 Pick */
+.pick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pick-grid .wide { grid-column: 1 / -1; }
+.criteria { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.criteria div { background: #292929; border-radius: 8px; padding: 12px; text-align: center; }
+
+/* 푸터 */
+footer { border-top: 1px solid #434343; padding: 22px 5%; text-align: center; color: #aaa; font-size: .85rem; }
+
+@media (max-width: 800px) {
+    .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; grid-template-areas: "a a" "b b" "c c" "d d" "e f"; }
+    .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a a" "b c" "d e" "f f" "g g"; }
+    .rlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .criteria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+    header { height: 70px; }
+    .content { padding: 24px 4% 55px; }
+    .home-grid, .pick-grid, .product-catalog { grid-template-columns: 1fr; }
+    .home-grid { grid-template-areas: "a" "b" "c" "d" "e" "f"; }
+    .pick-grid .wide { grid-column: auto; }
+    .info-grid { grid-template-columns: 1fr; grid-template-areas: "a" "b" "c" "d" "e" "f" "g"; }
+    .rank-list { grid-template-columns: 1fr; }
+}
+
+/* 콘텐츠 간격 보조 클래스 */
+.mt-12 { margin-top: 12px; }
+.mt-14 { margin-top: 14px; }
+.mt-16 { margin-top: 16px; }
+.mt-18 { margin-top: 18px; }
+
+
+/* 첨부 제품 이미지: 정사각형 프레임 안에 전체 제품이 보이도록 표시 */
+.image-placeholder img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 280px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    object-position: center;
+}
+.image-placeholder.large img {
+    max-height: 360px;
+}
+
+
+/* 메인 페이지 목록 정렬 보정 */
+.page-home .home-grid > section:nth-child(3) .rank-list,
+.page-home .home-grid > section:nth-child(4) .rank-list {
+    grid-template-columns: 1fr;
+}
+.page-home .home-grid > section:nth-child(3) .rank-list li,
+.page-home .home-grid > section:nth-child(4) .rank-list li {
+    display: block;
+    width: 100%;
+}
+
+/* 매운맛 티어의 작은 제품 썸네일 */
+.page-home .home-grid > section:nth-child(3) .rank-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.page-home .home-grid > section:nth-child(3) .rank-list img {
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+    padding: 3px;
+    border-radius: 6px;
+    background: #f4f1e9;
+    object-fit: contain;
+}
+.page-home .home-grid > section:nth-child(3) .rank-list span {
+    min-width: 0;
+}
+.page-home .home-grid > section:nth-child(5) .rank-list li,
+.page-home .home-grid > section:nth-child(6) .rank-list li {
+    line-height: 1.55;
+    padding: 9px 0;
+}
+
+
+/* 라면 인기 순위: 수동 순위 번호만 표시하고 한 항목씩 세로 정렬 */
+.popularity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    list-style: none;
+    padding-left: 0;
+    margin: 10px 0;
+}
+.popularity-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 0;
+    border-bottom: 1px solid #4a4a4a;
+}
+.popularity-list li img {
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+    padding: 3px;
+    border-radius: 6px;
+    background: #f4f1e9;
+    object-fit: contain;
+    object-position: center;
+}
+.popularity-list li span {
+    display: block;
+    min-width: 0;
+}
+.popularity-list li strong {
+    display: inline-block;
+    min-width: 2.2em;
+    color: #ffd36b;
+    margin-right: 8px;
+}
+
+
+/* 3.html 선호 취향 영역의 제품 이미지 */
+.preference-images {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+}
+.preference-images img {
+    display: block;
+    width: 100%;
+    height: 125px;
+    padding: 6px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    background: #f4f1e9;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* 선정 기준의 핵심 키워드 강조 */
+.criteria strong {
+    display: inline-block;
+    margin-bottom: 7px;
+    padding: 5px 12px;
+    border-radius: 5px;
+    background: #f0c96a;
+    color: #242424;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+.criteria div {
+    line-height: 1.6;
+}
+@media (max-width: 520px) {
+    .preference-images img {
+        height: 95px;
+    }
+}
